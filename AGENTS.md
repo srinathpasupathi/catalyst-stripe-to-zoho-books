@@ -23,7 +23,7 @@ Stripe webhooks to Zoho Books on Catalyst by Zoho. Two Node functions, two Data 
 - The SDK can send a write again after a connection error, so `DUPLICATE_VALUE` can be about your own row. Read the row and compare `run_id`.
 - ZCQL `=` ignores upper and lower case, a unique column does not. Stripe IDs use both, so entries are looked up by `entry_key`, a hash. Compare any other ID exactly in code.
 - Rows come back as `{ TableName: {...} }`. Numbers are strings. ROWID is too large for a JavaScript number, so keep it as a string.
-- `LIMIT` counts from 1. A SELECT returns at most 300 rows, without a warning when there are more.
+- `LIMIT` counts from 1. A SELECT returns at most 300 rows by default, without a warning when there are more.
 - SDK calls have no timeout, and API errors are plain objects, not `Error`.
 
 ## Do not change
@@ -39,3 +39,7 @@ Stripe webhooks to Zoho Books on Catalyst by Zoho. Two Node functions, two Data 
 - Do not log an SDK error or its message: it can hold a raw reply with an access token. Use `describe` in `errors.js`, which logs code and status. Do not log the message of a Books error either.
 - Do not send the token to an address outside the list in `settings.js`.
 - Do not put a value into ZCQL without one of the checks at the top of `store.js`.
+
+## Limits
+
+- **Catalyst limits are defaults.** Do not tell the user that a limit makes something impossible. Catalyst support can raise soft limits on request (support@zohocatalyst.com). [Details](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).

@@ -216,7 +216,7 @@ HTTP/1.1 400 Bad Request
 - **Catalyst can answer 429 before your code runs**, when too many functions run at once. Nothing is stored then, and Stripe has to send the event again.
 - **Settings can take a moment.** In one test, a job that started right after a deploy still ran with the old environment variables. Wait a little before you try a new setting.
 - **Not every currency has cents.** Stripe sends [yen without decimals](https://docs.stripe.com/currencies#zero-decimal), for example. Currencies with three decimals are refused in the settings. The lists are in `functions/books_worker/settings.js`. They were not compared with Stripe's current page, so look up your `BOOKS_CURRENCY` there first.
-- **A job has 15 minutes.** A run stops early and the next one goes on. An entry whose run died waits 20 minutes.
+- **A job has 15 minutes by default.** A run stops early and the next one goes on. An entry whose run died waits 20 minutes.
 - **Books limits requests** to [100 a minute for each organization](https://www.zoho.com/books/api/v3/introduction/), and your other integrations count too. The job waits between calls, and stops for this run after a 429.
 - **The API reference marks `invoices` as required.** For a payment without an invoice this example sends an empty list. Try that in your test organization first.
 - **A deploy replaces the environment variables** with those in `catalyst-config.json`. Keep the file complete.
@@ -228,6 +228,10 @@ HTTP/1.1 400 Bad Request
 - You use Stripe Connect. Events from connected accounts are ignored.
 - You capture one PaymentIntent in several parts. Only one payment is recorded for each PaymentIntent.
 - You need the payment in Books within seconds. It takes up to 5 minutes, and longer after a failure.
+
+## Limits
+
+Limits of Catalyst itself that this repo mentions are defaults or what one test project showed, not fixed ceilings. Catalyst support can raise soft limits on request: write to support@zohocatalyst.com with your project, the limit and the number you need. See [Catalyst limits and how to raise them](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).
 
 ## Related examples
 
