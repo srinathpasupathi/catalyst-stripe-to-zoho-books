@@ -1,0 +1,12 @@
+{
+  "deployment": {
+    "name": "stripe_webhook",
+    "stack": "node24",
+    "type": "advancedio",
+    "env_variables": {
+      "STRIPE_WEBHOOK_SECRETS": "replace-me",
+      "STRIPE_MODE": "test"
+    }
+  },
+  "execution": { "main": "index.js" }
+}

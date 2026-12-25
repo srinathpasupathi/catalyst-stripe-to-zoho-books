@@ -1,0 +1,11 @@
+{
+  "name": "catalyst-stripe-to-zoho-books",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "setup": "npm ci --prefix functions/stripe_webhook && npm ci --prefix functions/books_worker",
+    "test": "node --test test/*.test.js",
+    "send": "node test/send.js"
+  }
+}

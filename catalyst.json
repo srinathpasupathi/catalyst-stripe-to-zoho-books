@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "source": "functions",
+    "targets": ["stripe_webhook", "books_worker"],
+    "ignore": []
+  }
+}

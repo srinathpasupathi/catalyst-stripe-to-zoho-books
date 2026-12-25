@@ -1,0 +1,18 @@
+{
+  "deployment": {
+    "name": "books_worker",
+    "stack": "node24",
+    "type": "job",
+    "env_variables": {
+      "BOOKS_API_URL": "https://www.zohoapis.com",
+      "BOOKS_ORGANIZATION_ID": "replace-me",
+      "BOOKS_CONNECTION": "replace-me",
+      "BOOKS_CURRENCY": "USD",
+      "BOOKS_TIME_ZONE": "UTC",
+      "BOOKS_ACCOUNT_ID": "replace-me",
+      "BOOKS_UNIQUE_FIELD_API_NAME": "cf_stripe_payment_id",
+      "BOOKS_UNIQUE_FIELD_LABEL": "Stripe Payment ID"
+    }
+  },
+  "execution": { "main": "index.js" }
+}
