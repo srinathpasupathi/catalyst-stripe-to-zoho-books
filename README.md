@@ -229,6 +229,15 @@ HTTP/1.1 400 Bad Request
 - You capture one PaymentIntent in several parts. Only one payment is recorded for each PaymentIntent.
 - You need the payment in Books within seconds. It takes up to 5 minutes, and longer after a failure.
 
+## Related examples
+
+- [catalyst-crm-duplicate-phone-check](https://github.com/srinathpasupathi/catalyst-crm-duplicate-phone-check): find Zoho CRM records that share a phone number
+- [catalyst-zoho-token-service](https://github.com/srinathpasupathi/catalyst-zoho-token-service): call Zoho APIs with a valid access token
+- [catalyst-cron-heartbeat](https://github.com/srinathpasupathi/catalyst-cron-heartbeat): get an alert when a scheduled job did not run
+- [catalyst-feed-digest](https://github.com/srinathpasupathi/catalyst-feed-digest): read RSS and Atom feeds and make one digest a day
+
+All examples, sorted by what you want to build: [catalyst-examples](https://github.com/srinathpasupathi/catalyst-examples).
+
 ## License
 
 [MIT](LICENSE)
