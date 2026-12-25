@@ -35,7 +35,7 @@ Stripe webhooks to Zoho Books on Catalyst by Zoho. Two Node functions, two Data 
 - Do not repeat a Books write whose result is not known. `write_started_at` is set before each write. The next attempt, at least 5 minutes later, only looks. If the result is not in Books, the entry goes to `review`.
 - Do not clear `write_started_at` unless Books turned the write down, the entry is `done`, or a person is asked to look.
 - Do not treat an answer from Books that you do not understand as "not found".
-- Do not make the lease shorter than 15 minutes, the time a job function can run.
+- Do not make the lease shorter than 15 minutes, the time a job function can run by default.
 - Do not log an SDK error or its message: it can hold a raw reply with an access token. Use `describe` in `errors.js`, which logs code and status. Do not log the message of a Books error either.
 - Do not send the token to an address outside the list in `settings.js`.
 - Do not put a value into ZCQL without one of the checks at the top of `store.js`.

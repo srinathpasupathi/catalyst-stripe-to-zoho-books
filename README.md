@@ -114,7 +114,7 @@ You need a Catalyst project, a Zoho Books organization, a Stripe account, Node 2
 
    Times are in milliseconds since 1970. Without the two unique columns, payments can be recorded twice.
 
-5. Link the folder to your project. Keep the existing `catalyst.json` if it asks.
+5. Link the folder to your project. Check afterwards that the content of `catalyst.json` is unchanged. The project ID is in the [General settings](https://docs.catalyst.zoho.com/en/getting-started/set-up-a-catalyst-project/general-settings/) of your project, and the org ID is part of the [console URL](https://docs.catalyst.zoho.com/en/getting-started/catalyst-organizations/).
 
    ```sh
    catalyst init --org YOUR_ORG_ID -p YOUR_PROJECT_ID -ni
